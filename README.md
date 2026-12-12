@@ -2,9 +2,9 @@
 
 Android application for POCO X5 5G and compatible Android devices.
 
-## Current version: 0.2.0
+## Current version: 0.3.0
 
-This release is a local device-monitoring app, not a cryptocurrency miner. It displays live Android-reported battery level and battery temperature, the app process CPU-time share, and the number of available CPU cores. The interface includes an animated device avatar and device/USB status screens.
+This release is a local device-monitoring app, not a cryptocurrency miner. It displays live Android-reported battery level and battery temperature, the app process CPU-time share, the number of available CPU cores, the device model, and attached USB peripheral descriptors (when Android exposes them). The interface includes an animated device avatar and device/USB status screens.
 
 ## Not implemented
 
