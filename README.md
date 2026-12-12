@@ -1,22 +1,28 @@
 # PocketMiner Pro
 
-Android dashboard prototype for POCO X5 5G and compatible Android devices.
+Android application for POCO X5 5G and compatible Android devices.
 
-## Current status
-This first build is a visual and interaction prototype. All hashrate, temperature and income figures are simulated. It does not mine cryptocurrency, connect to mining pools, control ASIC hardware or process payments.
+## Current version: 0.2.0
 
-Hardware control requires the exact miner model and its documented, authenticated API. Never enter a wallet seed phrase or private key into this app.
+This release is a local device-monitoring app, not a cryptocurrency miner. It displays live Android-reported battery level and battery temperature, the app process CPU-time share, and the number of available CPU cores. The interface includes an animated device avatar and device/USB status screens.
+
+## Not implemented
+
+- Cryptocurrency mining or mining-pool connections.
+- Hashrate, balances, earnings, or payout calculations.
+- Wallet connection, private-key storage, or transactions.
+- USB computer telemetry or remote miner control.
+
+No simulated earnings or hashrate are presented as real data. A USB connection alone does not provide a safe or universal way to control a computer; any future diagnostic integration must use an explicitly paired, documented protocol.
 
 ## Build
-Open in Android Studio with JDK 17 and Android SDK 35, or run:
-`gradle :app:assembleDebug`
 
-APK: `app/build/outputs/apk/debug/app-debug.apk`.
+Open in Android Studio with JDK 17 and Android SDK 35, or run:
+
+`gradle :app:assembleDebug`
 
 GitHub Actions builds and uploads a debug APK artifact on pushes, pull requests and manual runs.
 
-## Security
-- No private keys, seed phrases or exchange passwords.
-- Remote management requires explicit pairing, authentication and encrypted transport.
-- Never expose miner management ports directly to the public internet.
-- Continuous workloads can overheat phones and accelerate battery wear.
+## Safety
+
+Continuous high-load computation can heat a phone and accelerate battery wear. This app does not run background mining jobs. Never enter wallet seed phrases, private keys, exchange passwords, or banking credentials into an untrusted application.
