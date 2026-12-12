@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
+import android.hardware.usb.UsbManager
+import android.os.Build
 import android.os.Process
 import android.os.SystemClock
 import android.os.Bundle
@@ -125,7 +127,7 @@ private fun Overview(modifier: Modifier) {
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text("ЛОКАЛЬНЫЙ МОНИТОР", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp)
-                    Text("POCO X5 5G", color = White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text(Build.MANUFACTURER + " " + Build.MODEL, color = White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Text("Устройство активно", color = Green, fontSize = 11.sp)
                 }
             }
@@ -186,10 +188,13 @@ private fun Metric(title: String, value: String, caption: String, modifier: Modi
 
 @Composable
 private fun Devices(modifier: Modifier) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val usbManager = context.getSystemService(Context.USB_SERVICE) as UsbManager
+    val usbDevices = usbManager.deviceList.values.toList()
     Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Header("Устройства", "Локальная диагностика и совместимость")
-        Device("POCO X5 5G", "Это устройство", "Показатели доступны в реальном времени", Green)
-        Device("Компьютер по USB", "Не подключён", "Передача телеметрии ещё не реализована", Muted)
+        Device(Build.MANUFACTURER + " " + Build.MODEL, "Это устройство", "Показатели доступны в реальном времени", Green)
+        Device("USB-периферия", if (usbDevices.isEmpty()) "Не обнаружена" else "Обнаружено: " + usbDevices.size, if (usbDevices.isEmpty()) "Подключённые USB-устройства не найдены" else usbDevices.joinToString { it.productName ?: ("USB " + it.vendorId + ":" + it.productId) }.take(140), if (usbDevices.isEmpty()) Muted else Green)
         Device("Внешний майнер", "Не настроен", "Нужна точная модель и открытая документация", Muted)
         Text("Приложение не запускает удалённые вычисления и не управляет неизвестным оборудованием. Подключение появится только для проверенного протокола конкретной модели.", color = Muted, fontSize = 12.sp)
     }
@@ -228,7 +233,7 @@ private fun Stats(modifier: Modifier) {
 @Composable
 private fun SettingsPage(modifier: Modifier) {
     Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Header("Настройки", "PocketMiner Pro 0.2.0")
+        Header("Настройки", "PocketMiner Pro 0.3.0")
         Setting("Режим", "Мониторинг устройства")
         Setting("Частота обновления", "2 секунды")
         Setting("USB", "Диагностика подключения пока не реализована")
